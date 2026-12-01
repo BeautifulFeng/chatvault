@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatVault — Export ChatGPT, Claude &amp; Gemini to Clean PDF, Markdown &amp; PNG</title>
+  <meta name="description" content="1-click export ChatGPT, Claude & Gemini conversations to clean PDF, Obsidian/Notion Markdown, JSON, and 2x Retina long PNG share cards. 100% local in Chrome." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #070B19;
+      --card: #0F172A;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --indigo: #6366F1;
+      --violet: #8B5CF6;
+      --gold: #FBBF24;
+      --green: #34D399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.22), transparent 40%),
+        radial-gradient(circle at 12% 35%, rgba(139, 92, 246, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: #CBD5E1; }
+    .nav-links a:hover { color: #FFF; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px; font-weight: 700; font-size: 15px;
+      cursor: pointer; border: 1px solid transparent; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(95deg, #4F46E5, #7C3AED); color: #FFF; }
+    .btn-gold { background: linear-gradient(95deg, #F59E0B, #EA580C); color: #FFF; }
+    .btn-outline { background: rgba(15, 23, 42, 0.7); border-color: var(--border); color: #E2E8F0; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center;
+      padding: 72px 0 64px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(129, 140, 248, 0.35);
+      font-size: 13px; font-weight: 700; color: #C7D2FE; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 48px; line-height: 1.1; font-weight: 900; letter-spacing: -0.035em; margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(95deg, #818CF8 0%, #34D399 55%, #FBBF24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 18px; color: var(--muted); margin-bottom: 28px; max-width: 560px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .trust { font-size: 13px; color: #64748B; }
+    .hero-shots { display: flex; justify-content: center; position: relative; }
+    .shot-frame {
+      background: #0F172A; padding: 10px; border-radius: 20px; border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    }
+    .shot-frame img { width: 320px; border-radius: 12px; display: block; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .sec-title { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; text-align: center; }
+    .sec-sub { font-size: 16px; color: var(--muted); text-align: center; max-width: 640px; margin: 0 auto 42px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h3 { font-size: 19px; font-weight: 800; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .card-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; }
+
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; max-width: 820px; margin: 0 auto; }
+    .price-card {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .price-card.pro {
+      border-color: rgba(129, 140, 248, 0.6);
+      background: linear-gradient(160deg, rgba(79, 70, 229, 0.2), rgba(15, 23, 42, 0.94));
+    }
+    .price-val { font-size: 42px; font-weight: 900; letter-spacing: -0.03em; }
+    .price-val span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .plist { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; color: #CBD5E1; margin-bottom: 10px; }
+
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 960px; margin: 0 auto; }
+    footer {
+      padding: 36px 0 48px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a:hover { color: #FFF; }
+    @media (max-width: 860px) {
+      .hero, .grid-3, .pricing-grid, .faq-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="brand"><img src="assets/logo.png" alt="ChatVault" /> ChatVault</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.creem.io/product/prod_J7HCRAKWRnLuwq6C9NiJj" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Get Pro ($19)</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="pill">⚡ ChatGPT · Claude · Gemini — 3-in-1 Chrome Side Panel</div>
+        <h1>Export Every AI Chat to <span class="grad">Clean PDF, Markdown &amp; PNG</span></h1>
+        <p>Stop losing hours of ChatGPT, Claude, and Gemini research—or paying $15/month for bloated AI wrappers. Save structured Obsidian Markdown, print-ready PDFs, and 2× Retina share cards locally in 1 click.</p>
+        <div class="hero-cta">
+          <a href="https://www.creem.io/product/prod_J7HCRAKWRnLuwq6C9NiJj" class="btn btn-gold">🚀 Buy Pro Lifetime — $19 Once</a>
+          <a href="#features" class="btn btn-outline">Explore Features ↓</a>
+        </div>
+        <div class="trust">🔒 100% local inside Chrome · Zero cloud chat uploads · 14-day money-back guarantee</div>
+      </div>
+      <div class="hero-shots">
+        <div class="shot-frame"><img src="assets/export.png" alt="ChatVault Side Panel exporting ChatGPT conversation" /></div>
+      </div>
+    </header>
+
+    <section id="features">
+      <h2 class="sec-title">Built for Power Users Who Own Their Knowledge</h2>
+      <p class="sec-sub">Works cleanly across ChatGPT, Claude, and Google Gemini from one lightweight Chrome Side Panel.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>📑 Clean Print-Ready PDF</h3>
+          <p>Preserves syntax-highlighted code blocks, GFM tables, and headings with smart pagination so code never gets chopped across pages. Toggle Light or Dark themes instantly.</p>
+          <img class="card-img" src="assets/pdf-preview.png" alt="ChatVault clean PDF preview" />
+        </div>
+        <div class="card">
+          <h3>📄 Obsidian &amp; Notion Markdown</h3>
+          <p>Free unlimited Markdown &amp; JSON exports with optional YAML frontmatter (title, platform, URL, timestamp, tags) and preserved LaTeX math formulas.</p>
+          <img class="card-img" src="assets/export.png" alt="Selective turn picker and Markdown export" />
+        </div>
+        <div class="card">
+          <h3>⚡ Local Prompt Vault</h3>
+          <p>Save your favorite prompts locally and inject them into ChatGPT, Claude, or Gemini with a single click—no copy-paste tab juggling required.</p>
+          <img class="card-img" src="assets/prompts.png" alt="ChatVault local prompt vault" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="sec-title">Simple One-Time Pricing. Zero Subscriptions.</h2>
+      <p class="sec-sub">Start free forever on Markdown &amp; JSON exports. Upgrade once for unlimited PDF, Long PNG, and Prompt Vault.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div style="font-size:13px;font-weight:800;color:#94A3B8;text-transform:uppercase;">Free Forever</div>
+          <div class="price-val">$0 <span>forever</span></div>
+          <ul class="plist">
+            <li>✓ Unlimited Obsidian/Notion Markdown exports</li>
+            <li>✓ Unlimited structured JSON archive exports</li>
+            <li>✓ Selective turn picker (All / AI Only / Custom)</li>
+            <li>✓ 3 free Clean PDF &amp; 2× Long PNG trial exports</li>
+            <li>✓ Up to 5 local prompts with 1-click insertion</li>
+          </ul>
+          <a href="#faq" class="btn btn-outline">Included in Chrome Extension</a>
+        </div>
+        <div class="price-card pro">
+          <div style="font-size:13px;font-weight:800;color:#FBBF24;text-transform:uppercase;">Pro Lifetime License</div>
+          <div class="price-val">$19 <span>one-time</span></div>
+          <ul class="plist">
+            <li>✓ Everything in Free Forever</li>
+            <li>✓ Unlimited Clean PDF exports (Light &amp; Dark)</li>
+            <li>✓ Unlimited 2× Retina Long PNG share cards</li>
+            <li>✓ Unlimited Local Prompt Vault templates</li>
+            <li>✓ Instant Creem license key + 14-day refund guarantee</li>
+          </ul>
+          <a href="https://www.creem.io/product/prod_J7HCRAKWRnLuwq6C9NiJj" class="btn btn-gold">Get Pro Lifetime Key — $19</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title">Frequently Asked Questions</h2>
+      <p class="sec-sub">Everything you need to know about privacy, delivery, and refunds.</p>
+      <div class="faq-grid">
+        <div class="card">
+          <h3>Are my AI chats ever uploaded to a server?</h3>
+          <p>Never. ChatVault parses conversations, generates Markdown/JSON/PDF views, and renders PNG images 100% locally inside your Chrome browser.</p>
+        </div>
+        <div class="card">
+          <h3>How do I receive my Pro License Key?</h3>
+          <p>Immediately after completing the $19 one-time checkout via Creem, your license key is delivered by email. Paste it in the extension's Pro tab to unlock lifetime access.</p>
+        </div>
+        <div class="card">
+          <h3>Which AI platforms are supported?</h3>
+          <p>ChatVault works natively on ChatGPT (<code>chatgpt.com</code> / <code>chat.openai.com</code>), Claude (<code>claude.ai</code>), and Google Gemini (<code>gemini.google.com</code>).</p>
+        </div>
+        <div class="card">
+          <h3>What is your refund &amp; support policy?</h3>
+          <p>Every Pro purchase is backed by a no-questions-asked 14-day money-back guarantee. Contact developer support anytime at <a href="mailto:junfengzhu29@gmail.com" style="color:#818CF8;">junfengzhu29@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 ChatVault. Built for independent developers, researchers &amp; writers. Support: <a href="mailto:junfengzhu29@gmail.com">junfengzhu29@gmail.com</a></div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
